@@ -37,6 +37,45 @@ Charles E. Hughes (2026). Undecidability of Adjacent Equality for Insertion, Shu
 
 Let $\Sigma$ be an arbitrary finite alphabet. Let $A$ and $B$ be arbitrary subsets of $\Sigma^*$, the set of finite words over $\Sigma$.
 
+## Source attribution
+
+Authors: Charles E. Hughes
+
+Location: Section Eleven, page eight, Conjecture One, titled No-Gap Conjecture. The insertion operation is defined in Section Two on page two. The minimum positive degree and its spectrum are defined immediately before the conjecture.
+
+Charles E. Hughes is the sole listed author. In the disclosure on page twelve, Hughes credits AI-assisted discussions with initiating the formulation and investigation of the insertion-degree spectrum and no-gap questions.
+
+Previous manuscript commit: `1597b8edb4740d0bd50893b96b51fb7c24bef606`
+
+## 中文题面
+
+设 $\Sigma$ 为任意有限字母表，$\Sigma^*$ 为其上全体有限词的集合。设 $A$ 和 $B$ 为 $\Sigma^*$ 的任意子集。
+
+对每个 $k\ge 1$，定义单次 $k$ 插入如下。
+
+$$
+A\mathbin{\triangleleft_{[k]}}B
+=\bigl\{x_1y_1\cdots x_ky_kx_{k+1}\mid
+y_1\cdots y_k\in A,\ x_1\cdots x_kx_{k+1}\in B\bigr\}.
+$$
+
+每个因子 $x_i$ 和 $y_j$ 都是 $\Sigma$ 上的有限词，允许为空词。混洗语言 $\operatorname{Sh}(A,B)$ 是所有 $k\ge 1$ 对应的 $A\mathbin{\triangleleft_{[k]}}B$ 的并集。对 $w\in\operatorname{Sh}(A,B)$，定义其最小正插入度数及度数谱如下。
+
+$$
+d_{A,B}(w)=\min\bigl\{k\in\mathbb{Z}_{>0}\mid
+w\in A\mathbin{\triangleleft_{[k]}}B\bigr\},
+\qquad
+D(A,B)=\bigl\{d_{A,B}(w)\mid w\in\operatorname{Sh}(A,B)\bigr\}.
+$$
+
+休斯猜想，对每个这样的字母表及语言对，都有下述性质。
+
+$$
+\forall r\in D(A,B),\qquad \{1,\ldots,r\}\subseteq D(A,B).
+$$
+
+这个猜想有反例。在 $\Sigma=\{\mathtt{a},\mathtt{b}\}$ 上取 $A=\{\varepsilon,\mathtt{aaa}\}$ 和 $B=\Sigma^*\setminus\{\mathtt{ababa}\}$。插入空词 $\varepsilon$ 表明 $B$ 中每个词的最小度数为一。$B$ 外只有 $\mathtt{ababa}$。要生成它，三个 $\mathtt{a}$ 都必须来自 $\mathtt{aaa}$，且被基底词 $\mathtt{bb}$ 的两个 $\mathtt{b}$ 隔开。恰好需要三个插入因子，因此 $D(A,B)=\{1,3\}$。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
