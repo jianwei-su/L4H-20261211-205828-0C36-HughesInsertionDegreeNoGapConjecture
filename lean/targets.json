@@ -24,6 +24,30 @@
           "value": "该猜想询问混洗输出词的最小正插入度数是否可能跳过中间值。二字母反例表明，有界插入层级可以先出现相邻两级相等，随后再严格增长。"
         }
       },
+      "review": {
+        "boundary_cases": "A 或 B 为空时，混洗与谱均为空。插入因子及基底因子可为空，一级可生成的词度数为一。辅助关系内部允许写 k=0，但 attainedDegree 与所有较小级比较均明确要求正数。",
+        "correspondence": {
+          "conclusion": "第 14 至 15 行的两个全称量词逐元素表达包含关系。每个满足 0<q≤r 的 q 必须有一个以 q 为最小正次数的输出词。",
+          "correspondence": "中英文题面与同版管理详情逐字相符。指定 KaTeX 0.19.1 以严格模式渲染两种语言各自题面的 26 个行内公式、3 个独立公式，以及假设字段的 5 个行内公式。两种语言的 3 个独立公式源码及输出均相同。",
+          "definitions": "第 2 节第 2 页定义由 k 对有限词因子和一个尾词组成的单次插入，以所有正 k 的并集定义混洗。第 11 节在每个混洗词上取最小正 k，并将这些最小值收集为 D(A,B)。",
+          "hypotheses": "字母表有限，A、B 各是全体有限词的任意子集，各因子可为空。对 r 的唯一谱前提是它作为某个输出词的最小正插入度数实际出现。",
+          "reviewer": "site-review-FA3bATXABUu1_gsr5mJarbIV2397zMzph6Lp3NmwEc0",
+          "scope": "审核对应第 11 节一般语言版猜想一。二字母反例使用无限基底语言，覆盖任意语言版本的否证。对反例的引用核对以修订 5 的冻结段落及同版管理详情标注的 prior-solution 用途为界。",
+          "source_statement": "原件为 Charles E. Hughes 的 arXiv:2608.27755v1，第 11 节第 8 页猜想一。它对任意语言 A、B 断言，若 r∈D(A,B)，则 {1,…,r}⊆D(A,B)。"
+        },
+        "dependencies": "对旧文件八处 Σ 作字节级替换，所得文件与修订 5 Lean 逐字节相等。旧来源 PR 正式运行 48980468070 的解析诊断为 `unexpected token 'Σ'; expected '_' or identifier`。修订仅统一重命名字母表绑定及引用，保留预期命题。当前 Lean 字节和管理详情的 leanStatement 一致，SHA-256 与审核坐标匹配。修订后的 Lean 验证由题仓正式 CI 处理。",
+        "domains": "Alphabet : Type 配合 Finite 表达有限字母表，List Alphabet 保留有限词的次序及空词，Set (List Alphabet) 可包含无限多个词。正整数度数以有 0<k 约束的 Nat 表示。",
+        "evidence": {
+          "audit_sha256": "832c805689acd4eb9a64ff42a4b118deddb0caee28209b086e4611f9ff86bfd5",
+          "owner_pull_request": 2,
+          "proposal_sha256": "68e56094f59dcad12a94aace28eb6a3e9a795c4c0f5e66130b8ed06a1bbf5d70"
+        },
+        "nonvacuity": "当前冻结稿英文第 30 行和中文第 77 行的反例取 Σ={a,b}、A={ε,aaa}、B=Σ*∖{ababa}。每个 w∈B 都能以空插入在第一级生成，因此度数为 1。生成 ababa 时，若被插入词为 ε，则基底必须是 ababa，与 B 的定义冲突。被插入词因而只能是 aaa，两个 b 都由基底 bb 提供。ababa 中的三个 a 被 b 隔开，每个连续的插入因子至多提供一个 a。取 x₁=x₄=ε、x₂=x₃=b 及 y₁=y₂=y₃=a 可在第三级生成该词。混洗中的输出由 B 和 ababa 穷尽，故 D={1,3}。",
+        "preparer": "site-publication-251aea5875243716ea8bf0693713dd61f3b1c8e0",
+        "reviewer": "site-review-FA3bATXABUu1_gsr5mJarbIV2397zMzph6Lp3NmwEc0",
+        "source_sha256": "79ff8d0427339365a7d543d700d26d8d4e3fbac422d3e64e983fd2b38bb4da77",
+        "target_digest": "b2c8a12d72f86ee1e8c2f91e5b721d93ead346611e994a31468472400a8f9703"
+      },
       "source": {
         "authors": [
           "Charles E. Hughes"
@@ -34,7 +58,7 @@
         "revision": "251aea5875243716ea8bf0693713dd61f3b1c8e0",
         "sha256": "79ff8d0427339365a7d543d700d26d8d4e3fbac422d3e64e983fd2b38bb4da77"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b2c8a12d72f86ee1e8c2f91e5b721d93ead346611e994a31468472400a8f9703"
     }
   }

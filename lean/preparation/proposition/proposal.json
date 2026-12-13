@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\Sigma$ be an arbitrary finite alphabet. Let $A$ and $B$ be arbitrary subsets of $\\Sigma^*$, the set of finite words over $\\Sigma$.",
+      "id": "alphabet-and-languages",
+      "lean_fragment": "  ∀ (Alphabet : Type) [Finite Alphabet] (A B : Set (List Alphabet)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $k\\ge 1$, define a single $k$-insertion by\n\n$$\nA\\mathbin{\\triangleleft_{[k]}}B\n=\\bigl\\{x_1y_1\\cdots x_ky_kx_{k+1}\\mid\ny_1\\cdots y_k\\in A,\\ x_1\\cdots x_kx_{k+1}\\in B\\bigr\\}.\n$$",
+      "id": "single-k-insertion",
+      "lean_fragment": "    let insertion (k : Nat) (w : List Alphabet) : Prop :=\n      ∃ (pieces : List (List Alphabet × List Alphabet)) (tail : List Alphabet),\n        pieces.length = k ∧\n          (pieces.map Prod.snd).flatten ∈ A ∧\n          ((pieces.map Prod.fst).flatten ++ tail) ∈ B ∧\n          (pieces.map (fun piece => piece.1 ++ piece.2)).flatten ++ tail = w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "每个因子 $x_i$ 和 $y_j$ 都是 $\\Sigma$ 上的有限词，允许为空词。",
+      "id": "empty-factors",
+      "lean_fragment": "      ∃ (pieces : List (List Alphabet × List Alphabet)) (tail : List Alphabet),\n        pieces.length = k ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "混洗语言 $\\operatorname{Sh}(A,B)$ 是所有 $k\\ge 1$ 对应的 $A\\mathbin{\\triangleleft_{[k]}}B$ 的并集。",
+      "id": "shuffle-domain",
+      "lean_fragment": "      0 < k ∧ ∃ w : List Alphabet, insertion k w ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d_{A,B}(w)=\\min\\bigl\\{k\\in\\mathbb{Z}_{>0}\\mid\nw\\in A\\mathbin{\\triangleleft_{[k]}}B\\bigr\\},",
+      "id": "least-positive-degree",
+      "lean_fragment": "      0 < k ∧ ∃ w : List Alphabet, insertion k w ∧\n        ∀ j : Nat, 0 < j → j < k → ¬ insertion j w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D(A,B)=\\bigl\\{d_{A,B}(w)\\mid w\\in\\operatorname{Sh}(A,B)\\bigr\\}.",
+      "id": "attained-degree-spectrum",
+      "lean_fragment": "    let attainedDegree (k : Nat) : Prop :=\n      0 < k ∧ ∃ w : List Alphabet, insertion k w ∧\n        ∀ j : Nat, 0 < j → j < k → ¬ insertion j w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "休斯猜想，对每个这样的字母表及语言对，都有下述性质。\n\n$$\n\\forall r\\in D(A,B),\\qquad \\{1,\\ldots,r\\}\\subseteq D(A,B).\n$$",
+      "id": "no-gap-conclusion",
+      "lean_fragment": "    ∀ r : Nat, attainedDegree r →\n      ∀ q : Nat, 0 < q → q ≤ r → attainedDegree q",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-251aea5875243716ea8bf0693713dd61f3b1c8e0",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the conjecture through witnesses for single k-insertions and the exclusion of smaller positive degrees. The manuscript gives a binary example with spectrum {1,3}, which refutes the conjecture for arbitrary languages.",
+      "credit": "Charles E. Hughes posed Conjecture 1 in Section 11 of arXiv:2608.27755v1. His disclosure on page 12 credits AI-assisted discussions with initiating the formulation and investigation of the spectrum and no-gap questions. Lean4Human’s frozen manuscript records the binary counterexample documented during import.",
+      "motivation": "The conjecture asks whether the minimum positive insertion degrees of shuffle outputs can skip a value. A gap can allow two adjacent insertion levels to agree before a later level grows.",
+      "statement": "Let $\\Sigma$ be an arbitrary finite alphabet. Let $A$ and $B$ be arbitrary subsets of $\\Sigma^*$, the set of finite words over $\\Sigma$.\n\nFor each $k\\ge 1$, define a single $k$-insertion by\n\n$$\nA\\mathbin{\\triangleleft_{[k]}}B\n=\\bigl\\{x_1y_1\\cdots x_ky_kx_{k+1}\\mid\ny_1\\cdots y_k\\in A,\\ x_1\\cdots x_kx_{k+1}\\in B\\bigr\\}.\n$$\n\nEvery factor $x_i$ and $y_j$ is a finite word over $\\Sigma$ and may be empty. The shuffle $\\operatorname{Sh}(A,B)$ is the union of $A\\mathbin{\\triangleleft_{[k]}}B$ over all $k\\ge 1$. For $w\\in\\operatorname{Sh}(A,B)$, define its minimum positive insertion degree and the spectrum by\n\n$$\nd_{A,B}(w)=\\min\\bigl\\{k\\in\\mathbb{Z}_{>0}\\mid\nw\\in A\\mathbin{\\triangleleft_{[k]}}B\\bigr\\},\n\\qquad\nD(A,B)=\\bigl\\{d_{A,B}(w)\\mid w\\in\\operatorname{Sh}(A,B)\\bigr\\}.\n$$\n\nHughes conjectured that the following holds for every such alphabet and language pair.\n\n$$\n\\forall r\\in D(A,B),\\qquad \\{1,\\ldots,r\\}\\subseteq D(A,B).\n$$\n\nThe conjecture has a counterexample. Over $\\Sigma=\\{\\mathtt{a},\\mathtt{b}\\}$, take $A=\\{\\varepsilon,\\mathtt{aaa}\\}$ and $B=\\Sigma^*\\setminus\\{\\mathtt{ababa}\\}$. Every word in $B$ has minimum degree one by inserting $\\varepsilon$. Only $\\mathtt{ababa}$ lies outside $B$. To produce it, all three occurrences of $\\mathtt{a}$ must come from $\\mathtt{aaa}$ and are separated by occurrences of $\\mathtt{b}$ from the base word $\\mathtt{bb}$. Three insertion factors are necessary and suffice, so $D(A,B)=\\{1,3\\}$.",
+      "title": "Hughes’s Insertion-Degree No-Gap Conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 目标用单次 k 插入的拆分见证和对更小正度数的排除表达原猜想。稿中二字母反例的度数谱为 {1,3}，足以否证针对任意语言对的猜想。",
+      "credit": "Charles E. Hughes 在 arXiv:2608.27755v1 第 11 节提出猜想一。论文第 12 页说明，人工智能辅助讨论促成了对度数谱和无间隙问题的表述与研究。Lean4Human 的冻结稿记录了导入期间整理的二字母反例。",
+      "motivation": "这个猜想询问由混洗输出词取得的最小正插入度数能否跳过中间值。若存在缺失的度数，有界插入的相邻两级可能相等，而更高一级仍会增大。",
+      "statement": "设 $\\Sigma$ 为任意有限字母表，$\\Sigma^*$ 为其上全体有限词的集合。设 $A$ 和 $B$ 为 $\\Sigma^*$ 的任意子集。\n\n对每个 $k\\ge 1$，定义单次 $k$ 插入如下。\n\n$$\nA\\mathbin{\\triangleleft_{[k]}}B\n=\\bigl\\{x_1y_1\\cdots x_ky_kx_{k+1}\\mid\ny_1\\cdots y_k\\in A,\\ x_1\\cdots x_kx_{k+1}\\in B\\bigr\\}.\n$$\n\n每个因子 $x_i$ 和 $y_j$ 都是 $\\Sigma$ 上的有限词，允许为空词。混洗语言 $\\operatorname{Sh}(A,B)$ 是所有 $k\\ge 1$ 对应的 $A\\mathbin{\\triangleleft_{[k]}}B$ 的并集。对 $w\\in\\operatorname{Sh}(A,B)$，定义其最小正插入度数及度数谱如下。\n\n$$\nd_{A,B}(w)=\\min\\bigl\\{k\\in\\mathbb{Z}_{>0}\\mid\nw\\in A\\mathbin{\\triangleleft_{[k]}}B\\bigr\\},\n\\qquad\nD(A,B)=\\bigl\\{d_{A,B}(w)\\mid w\\in\\operatorname{Sh}(A,B)\\bigr\\}.\n$$\n\n休斯猜想，对每个这样的字母表及语言对，都有下述性质。\n\n$$\n\\forall r\\in D(A,B),\\qquad \\{1,\\ldots,r\\}\\subseteq D(A,B).\n$$\n\n这个猜想有反例。在 $\\Sigma=\\{\\mathtt{a},\\mathtt{b}\\}$ 上取 $A=\\{\\varepsilon,\\mathtt{aaa}\\}$ 和 $B=\\Sigma^*\\setminus\\{\\mathtt{ababa}\\}$。插入空词 $\\varepsilon$ 表明 $B$ 中每个词的最小度数为一。$B$ 外只有 $\\mathtt{ababa}$。要生成它，三个 $\\mathtt{a}$ 都必须来自 $\\mathtt{aaa}$，且被基底词 $\\mathtt{bb}$ 的两个 $\\mathtt{b}$ 隔开。恰好需要三个插入因子，因此 $D(A,B)=\\{1,3\\}$。",
+      "title": "休斯的插入度数谱无间隙猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-205828-0C36-HughesInsertionDegreeNoGapConjecture",
+  "review_scope": {
+    "boundary_cases": "A 或 B 为空时，混洗与谱均为空。插入因子及基底因子可为空，一级可生成的词度数为一。辅助关系内部允许写 k=0，但 attainedDegree 与所有较小级比较均明确要求正数。",
+    "correspondence": {
+      "conclusion": "第 14 至 15 行的两个全称量词逐元素表达包含关系。每个满足 0<q≤r 的 q 必须有一个以 q 为最小正次数的输出词。",
+      "correspondence": "中英文题面与同版管理详情逐字相符。指定 KaTeX 0.19.1 以严格模式渲染两种语言各自题面的 26 个行内公式、3 个独立公式，以及假设字段的 5 个行内公式。两种语言的 3 个独立公式源码及输出均相同。",
+      "definitions": "第 2 节第 2 页定义由 k 对有限词因子和一个尾词组成的单次插入，以所有正 k 的并集定义混洗。第 11 节在每个混洗词上取最小正 k，并将这些最小值收集为 D(A,B)。",
+      "hypotheses": "字母表有限，A、B 各是全体有限词的任意子集，各因子可为空。对 r 的唯一谱前提是它作为某个输出词的最小正插入度数实际出现。",
+      "reviewer": "site-review-FA3bATXABUu1_gsr5mJarbIV2397zMzph6Lp3NmwEc0",
+      "scope": "审核对应第 11 节一般语言版猜想一。二字母反例使用无限基底语言，覆盖任意语言版本的否证。对反例的引用核对以修订 5 的冻结段落及同版管理详情标注的 prior-solution 用途为界。",
+      "source_statement": "原件为 Charles E. Hughes 的 arXiv:2608.27755v1，第 11 节第 8 页猜想一。它对任意语言 A、B 断言，若 r∈D(A,B)，则 {1,…,r}⊆D(A,B)。"
+    },
+    "dependencies": "对旧文件八处 Σ 作字节级替换，所得文件与修订 5 Lean 逐字节相等。旧来源 PR 正式运行 48980468070 的解析诊断为 `unexpected token 'Σ'; expected '_' or identifier`。修订仅统一重命名字母表绑定及引用，保留预期命题。当前 Lean 字节和管理详情的 leanStatement 一致，SHA-256 与审核坐标匹配。修订后的 Lean 验证由题仓正式 CI 处理。",
+    "domains": "Alphabet : Type 配合 Finite 表达有限字母表，List Alphabet 保留有限词的次序及空词，Set (List Alphabet) 可包含无限多个词。正整数度数以有 0<k 约束的 Nat 表示。",
+    "nonvacuity": "当前冻结稿英文第 30 行和中文第 77 行的反例取 Σ={a,b}、A={ε,aaa}、B=Σ*∖{ababa}。每个 w∈B 都能以空插入在第一级生成，因此度数为 1。生成 ababa 时，若被插入词为 ε，则基底必须是 ababa，与 B 的定义冲突。被插入词因而只能是 aaa，两个 b 都由基底 bb 提供。ababa 中的三个 a 被 b 隔开，每个连续的插入因子至多提供一个 a。取 x₁=x₄=ε、x₂=x₃=b 及 y₁=y₂=y₃=a 可在第三级生成该词。混洗中的输出由 B 和 ababa 穷尽，故 D={1,3}。",
+    "preparer": "site-publication-251aea5875243716ea8bf0693713dd61f3b1c8e0",
+    "reviewer": "site-review-FA3bATXABUu1_gsr5mJarbIV2397zMzph6Lp3NmwEc0",
+    "source_sha256": "79ff8d0427339365a7d543d700d26d8d4e3fbac422d3e64e983fd2b38bb4da77",
+    "target_digest": "b2c8a12d72f86ee1e8c2f91e5b721d93ead346611e994a31468472400a8f9703"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Charles E. Hughes"
+    ],
+    "locator": "Section Eleven, page eight, Conjecture One, titled No-Gap Conjecture. The insertion operation is defined in Section Two on page two. The minimum positive degree and its spectrum are defined immediately before the conjecture.",
+    "path": "README.md",
+    "prior_credit": "Charles E. Hughes is the sole listed author. In the disclosure on page twelve, Hughes credits AI-assisted discussions with initiating the formulation and investigation of the insertion-degree spectrum and no-gap questions.",
+    "revision": "251aea5875243716ea8bf0693713dd61f3b1c8e0",
+    "sha256": "79ff8d0427339365a7d543d700d26d8d4e3fbac422d3e64e983fd2b38bb4da77"
+  },
+  "source_digest": "79ff8d0427339365a7d543d700d26d8d4e3fbac422d3e64e983fd2b38bb4da77",
+  "sources": {
+    "README.md": {
+      "sha256": "79ff8d0427339365a7d543d700d26d8d4e3fbac422d3e64e983fd2b38bb4da77"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (Alphabet : Type) [Finite Alphabet] (A B : Set (List Alphabet)),\n    let insertion (k : Nat) (w : List Alphabet) : Prop :=\n      ∃ (pieces : List (List Alphabet × List Alphabet)) (tail : List Alphabet),\n        pieces.length = k ∧\n          (pieces.map Prod.snd).flatten ∈ A ∧\n          ((pieces.map Prod.fst).flatten ++ tail) ∈ B ∧\n          (pieces.map (fun piece => piece.1 ++ piece.2)).flatten ++ tail = w\n    let attainedDegree (k : Nat) : Prop :=\n      0 < k ∧ ∃ w : List Alphabet, insertion k w ∧\n        ∀ j : Nat, 0 < j → j < k → ¬ insertion j w\n    ∀ r : Nat, attainedDegree r →\n      ∀ q : Nat, 0 < q → q ≤ r → attainedDegree q\n",
+    "state": "preparing",
+    "target_digest": "b2c8a12d72f86ee1e8c2f91e5b721d93ead346611e994a31468472400a8f9703"
+  },
+  "target_id": "proposition"
+}
