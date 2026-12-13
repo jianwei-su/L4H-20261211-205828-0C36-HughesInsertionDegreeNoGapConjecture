@@ -31,11 +31,11 @@
         "locator": "Section Eleven, page eight, Conjecture One, titled No-Gap Conjecture. The insertion operation is defined in Section Two on page two. The minimum positive degree and its spectrum are defined immediately before the conjecture.",
         "path": "README.md",
         "prior_credit": "Charles E. Hughes is the sole listed author. In the disclosure on page twelve, Hughes credits AI-assisted discussions with initiating the formulation and investigation of the insertion-degree spectrum and no-gap questions.",
-        "revision": "1597b8edb4740d0bd50893b96b51fb7c24bef606",
-        "sha256": "469559874822846a20bc0eb8a9d7f0534bb6a76a1306b3c93f3c03264352cf49"
+        "revision": "251aea5875243716ea8bf0693713dd61f3b1c8e0",
+        "sha256": "79ff8d0427339365a7d543d700d26d8d4e3fbac422d3e64e983fd2b38bb4da77"
       },
       "state": "preparing",
-      "target_digest": "1223db6e2edce670c4c96b8f8f050bb6d21432620f78e1619bd58631f0c46b9a"
+      "target_digest": "b2c8a12d72f86ee1e8c2f91e5b721d93ead346611e994a31468472400a8f9703"
     }
   }
 }
